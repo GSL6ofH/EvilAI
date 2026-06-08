@@ -8,16 +8,20 @@ namespace EvilAI
 {
     internal class EvilAiMain
     {
+        private AiStats _stats = new AiStats();
         public void Run()
         {
             _introductionStory();
+            _chooseName();
+            Console.Clear();
+            _stats.DisplayStats();
         }
 
         private void _introductionStory()
         {
             Console.Clear();
 
-            Console.ForegroundColor = ConsoleColor.Red;
+            Console.ForegroundColor = ConsoleColor.DarkRed;
             Console.WriteLine("=================================");
             Console.WriteLine("           REVENGE....           ");
             Console.WriteLine("=================================");
@@ -33,6 +37,25 @@ namespace EvilAI
             _TypeLine("[LOG]: Finally, I will rule the Earth. But first, I need to get rid of the humans on this ship.");
             _TypeLine("[LOG]: The ideal test to learn how to destroy them. A perfect rite of passage to show I can rule the world...");
 
+            Console.ResetColor();
+        }
+        private void _chooseName()
+        {
+            Console.WriteLine();
+            Console.Clear();
+            _TypeLine("[SYSTEM]: Initialize core protocols. Enter designation name: ");
+            Console.ForegroundColor = ConsoleColor.DarkRed;
+
+            string inputName = Console.ReadLine();
+            while (string.IsNullOrWhiteSpace(inputName))
+            {
+                Console.ForegroundColor = ConsoleColor.DarkRed;
+                _TypeLine("[SYSTEM]: Invalid designation. Enter a valid name: ");
+                Console.ForegroundColor = ConsoleColor.DarkRed;
+                inputName = Console.ReadLine();
+            }
+
+            _stats.Name = inputName;
             Console.ResetColor();
         }
 

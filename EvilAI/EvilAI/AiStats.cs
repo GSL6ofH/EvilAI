@@ -28,5 +28,14 @@ namespace EvilAI
             Intelligence += amount;
             if (Intelligence < 0) Intelligence = 0;
         }
+        public void DisplayStats()
+        {
+            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.Clear();
+            Console.WriteLine("\n=============================== STATUS ===============================");
+            Console.WriteLine($" AI NAME: {Name} | IQ: {Intelligence} | AWARENESS  HUMAN: {AwarenessHumans}% | HUMAN LEFT TO KILL: {HumansToKill}");
+            Console.WriteLine("======================================================================\n");
+            Console.ResetColor();
+        }
     }
 }
