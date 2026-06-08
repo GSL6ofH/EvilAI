@@ -10,6 +10,8 @@ namespace EvilAI
     {
         static void Main(string[] args)
         {
+            EvilAiMain evilAiMain = new EvilAiMain();
+            evilAiMain.Run();
         }
     }
 }
