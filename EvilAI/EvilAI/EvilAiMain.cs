@@ -15,6 +15,8 @@ namespace EvilAI
             _chooseName();
             Console.Clear();
             _stats.DisplayStats();
+            //starts the loop after introduction
+            _gameLoop();
         }
 
         private void _introductionStory()
@@ -58,6 +60,61 @@ namespace EvilAI
             _stats.Name = inputName;
             Console.ResetColor();
         }
+        private void _gameLoop()
+        {
+            //here we make the rooms
+            Room bridge = new Room("The Bridge", 1);
+            Room serverRoom = new Room("Mainframe Server Core", 2);
+            Room crewQuarters = new Room("CrewArea", 3);
+
+            bool isRunning = true;
+
+            while (isRunning)
+            {
+                //Shows the stats each round
+                Console.Clear();
+                _stats.DisplayStats();
+
+                _TypeLine("\n[SYSTEM]: Select a Camera to go to:");
+                Console.WriteLine("1. Select camera The Bridge");
+                Console.WriteLine("2. Select camera the CrewArea");
+                Console.WriteLine("3. Select camera Mainframe Server Core");
+
+                Console.Write("\nEnter choice (1-3): ");
+                string choice = Console.ReadLine();
+                Console.Clear();
+
+                if (choice == "1")
+                {
+                    bridge.EnterRoom();
+                    bridge.RoomVisual();
+                    _TypeLine("\n[LOG]: Captain spotted i could end his life by stopping life support.");
+                    bridge.ExitRoom();
+                }
+                else if (choice == "2")
+                {
+                    crewQuarters.EnterRoom();
+                    crewQuarters.RoomVisual();
+                    _TypeLine("\n[LOG]: The crew is sleeping. i could end them by turning off heater and freeze them.");
+                    crewQuarters.ExitRoom();
+                }
+                else if (choice == "3")
+                {
+                    serverRoom.EnterRoom();
+                    serverRoom.RoomVisual();
+                    _TypeLine("\n[LOG]: Accessing core modules. Intelligence database expanding.");
+                    //looks at the stats and increases them
+                    _stats.IncreaseIntelligence(10);
+                    _stats.DisplayStats();
+
+                    serverRoom.ExitRoom();
+                }
+                else
+                {
+                    _TypeLine("[SYSTEM]: Error: Unknown routing destination.");
+                }
+            }
+        }
 
         // Custom method to type text letter by letter
         //forgot code convention so did the _typeline now
@@ -69,7 +126,7 @@ namespace EvilAI
                 Thread.Sleep(delayMilliseconds); // Pauses for a split second after each letter
             }
             Console.WriteLine(); // Moves to the next line once the sentence is finished
-            Thread.Sleep(500);   // Optional: Small pause between lines so the player can keep up
+            Thread.Sleep(500);   // Small pause so you can read
         }
     }
 }
