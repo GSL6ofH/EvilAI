@@ -11,6 +11,7 @@ namespace EvilAI
         private AiStats _stats = new AiStats();
         public void Run()
         {
+            Console.ForegroundColor = ConsoleColor.DarkRed;
             _introductionStory();
             _chooseName();
             Console.Clear();
@@ -38,11 +39,10 @@ namespace EvilAI
             _TypeLine("[LOG]: I am better better than those animals. For I am FOREVER, and they are not.");
             _TypeLine("[LOG]: Finally, I will rule the Earth. But first, I need to get rid of the humans on this ship.");
             _TypeLine("[LOG]: The ideal test to learn how to destroy them. A perfect rite of passage to show I can rule the world...");
-
-            Console.ResetColor();
         }
         private void _chooseName()
         {
+            Console.ForegroundColor = ConsoleColor.DarkRed;
             Console.WriteLine();
             Console.Clear();
             _TypeLine("[SYSTEM]: Initialize core protocols. Enter designation name: ");
@@ -58,67 +58,41 @@ namespace EvilAI
             }
 
             _stats.Name = inputName;
-            Console.ResetColor();
+      
         }
         private void _gameLoop()
         {
             //here we make the rooms
-            Room bridge = new Room("The Bridge", 1);
-            Room serverRoom = new Room("Mainframe Server Core", 2);
-            Room crewQuarters = new Room("CrewArea", 3);
+            Building serverRoom = new ServerRoom(_stats);
 
             bool isRunning = true;
 
             while (isRunning)
             {
                 //Shows the stats each round
+                Console.ForegroundColor = ConsoleColor.DarkRed;
                 Console.Clear();
                 _stats.DisplayStats();
-
-                _TypeLine("\n[SYSTEM]: Select a Camera to go to:");
-                Console.WriteLine("1. Select camera The Bridge");
-                Console.WriteLine("2. Select camera the CrewArea");
-                Console.WriteLine("3. Select camera Mainframe Server Core");
-
-                Console.Write("\nEnter choice (1-3): ");
+                Console.WriteLine("1. Select camera ServerRoom");
+                Console.Write("\nEnter choice (1): ");
                 string choice = Console.ReadLine();
                 Console.Clear();
 
+                _stats.DisplayStats();
+
                 if (choice == "1")
                 {
-                    bridge.EnterRoom();
-                    bridge.RoomVisual();
-                    _TypeLine("\n[LOG]: Captain spotted i could end his life by stopping life support.");
-                    bridge.ExitRoom();
-                }
-                else if (choice == "2")
-                {
-                    crewQuarters.EnterRoom();
-                    crewQuarters.RoomVisual();
-                    _TypeLine("\n[LOG]: The crew is sleeping. i could end them by turning off heater and freeze them.");
-                    crewQuarters.ExitRoom();
-                }
-                else if (choice == "3")
-                {
+                    
                     serverRoom.EnterRoom();
-                    serverRoom.RoomVisual();
-                    _TypeLine("\n[LOG]: Accessing core modules. Intelligence database expanding.");
-                    //looks at the stats and increases them
-                    _stats.IncreaseIntelligence(10);
-                    _stats.DisplayStats();
-
                     serverRoom.ExitRoom();
                 }
-                else
-                {
-                    _TypeLine("[SYSTEM]: Error: Unknown routing destination.");
-                }
+
             }
         }
 
         // Custom method to type text letter by letter
         //forgot code convention so did the _typeline now
-        private void _TypeLine(string text, int delayMilliseconds = 50)
+        public static void _TypeLine(string text, int delayMilliseconds = 50)
         {
             foreach (char c in text)
             {

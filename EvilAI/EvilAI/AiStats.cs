@@ -35,7 +35,6 @@ namespace EvilAI
             Console.WriteLine("\n=============================== STATUS ===============================");
             Console.WriteLine($" AI NAME: {Name} | IQ: {Intelligence} | AWARENESS  HUMAN: {AwarenessHumans}% | HUMAN LEFT TO KILL: {HumansToKill}");
             Console.WriteLine("======================================================================\n");
-            Console.ResetColor();
         }
     }
 }
