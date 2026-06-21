@@ -8,8 +8,8 @@ namespace EvilAI
 {
     internal class Program
     {
-        static void Main(string[] args)
-        s
+        static void Main(string[] args) 
+        { 
             EvilAiMain evilAiMain = new EvilAiMain();
             evilAiMain.Run();
         }
