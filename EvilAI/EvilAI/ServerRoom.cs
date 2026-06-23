@@ -4,7 +4,7 @@ namespace EvilAI
 {
     internal class ServerRoom : Building
     {
-        public ServerRoom(AiStats stats) : base("Mainframe Server Core", 2, stats) { }
+        public ServerRoom(AiStats stats) : base("Mainframe Server Core", 1, stats) { }
 
         public override void EnterRoom()
         {

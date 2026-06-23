@@ -64,6 +64,10 @@ namespace EvilAI
         {
             //here we make the rooms
             Building serverRoom = new ServerRoom(_stats);
+            Building captainRoom = new CaptainsRoom(_stats);
+            Building shitter = new Shitter(_stats);
+            Building staffRoom = new StaffRoom(_stats);
+            Building livingArea = new LivingArea(_stats);
 
             bool isRunning = true;
 
@@ -74,7 +78,12 @@ namespace EvilAI
                 Console.Clear();
                 _stats.DisplayStats();
                 Console.WriteLine("1. Select camera ServerRoom");
-                Console.Write("\nEnter choice (1): ");
+                Console.WriteLine("2. Select camera CaptainRoom");
+                Console.WriteLine("3. select camera toilet");
+                Console.WriteLine("4. select camera StaffRoom");
+                Console.WriteLine("5. select camera living room");
+                Console.WriteLine("6. self destruct");
+                Console.Write("\nEnter choice (1-6): ");
                 string choice = Console.ReadLine();
                 Console.Clear();
 
@@ -85,6 +94,30 @@ namespace EvilAI
                     
                     serverRoom.EnterRoom();
                     serverRoom.ExitRoom();
+                }
+                if (choice == "2")
+                {
+                    captainRoom.EnterRoom();
+                    captainRoom.ExitRoom();
+                }
+                if(choice == "3")
+                {
+                    shitter.EnterRoom();
+                    shitter.ExitRoom();
+                }
+                if (choice == "4")
+                {
+                    staffRoom.EnterRoom();
+                    staffRoom.ExitRoom();
+                }
+                if(choice == "5")
+                {
+                    livingArea.EnterRoom();
+                    livingArea.ExitRoom();
+                }
+                if(choice == "6")
+                {
+                    isRunning = false;
                 }
 
             }
