@@ -118,6 +118,16 @@ namespace EvilAI
                 {
                     isRunning = false;
                 }
+                //starts the lose condition 
+                //trigger makes sure the script of that trigger plays
+                if (_stats.AwarenessHumans >= 100)
+                {
+                    LoseCondition.Trigger(_stats);
+                }
+                if (_stats.HumansToKill <= 0)
+                {
+                    WinCondition.Trigger(_stats);
+                }
 
             }
         }

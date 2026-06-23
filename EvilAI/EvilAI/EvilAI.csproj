@@ -48,11 +48,13 @@
     <Compile Include="CaptainsRoom.cs" />
     <Compile Include="EvilAiMain.cs" />
     <Compile Include="LivingArea.cs" />
+    <Compile Include="LoseCondition.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ServerRoom.cs" />
     <Compile Include="Shitter.Cs" />
     <Compile Include="StaffRoom.cs" />
+    <Compile Include="WinCondition.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

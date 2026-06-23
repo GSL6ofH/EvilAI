@@ -36,7 +36,7 @@ namespace EvilAI
             else
             {
                 EvilAiMain._TypeLine("you decide to kill them by turning of the gravity");
-                _stats.DecreaseHumans(15)
+                _stats.DecreaseHumans(15);
             }
         }
         private void _EndAction()
