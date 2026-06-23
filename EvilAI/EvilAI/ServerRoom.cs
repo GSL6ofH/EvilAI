@@ -17,14 +17,14 @@ namespace EvilAI
             //makes the input into a string
             if (Console.ReadLine() == code.ToString())
             {
-                Console.WriteLine("\n[LOG]+20 IQ");
-                Console.WriteLine("\n[LOG] Press enter to continue");
+                Console.WriteLine("\n[LOG]: +20 IQ");
+                Console.WriteLine("\n[LOG]: Press enter to continue");
                 _stats.IncreaseIntelligence(20);
             }
             else
             {
-                Console.WriteLine("\n[LOG] oh no you raised awareness");
-                Console.WriteLine("\n[LOG] Press enter to continue");
+                Console.WriteLine("\n[LOG]: oh no you raised awareness");
+                Console.WriteLine("\n[LOG]: Press enter to continue");
                 _stats.ChangeAwareness(10);
             }
             Console.ReadLine();

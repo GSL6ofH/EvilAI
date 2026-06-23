@@ -58,7 +58,7 @@ namespace EvilAI
         }
         public override void ExitRoom()
         {
-            Console.WriteLine("\n[LOG]You exit the CaptainsRoom Camera");
+            Console.WriteLine("\n[LOG]: You exit the CaptainsRoom Camera");
         }
     }
 }
