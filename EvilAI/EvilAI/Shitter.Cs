@@ -36,14 +36,16 @@ namespace EvilAI
             {
                 EvilAiMain._TypeLine("\n[SYSTEM]: Locking doors.....");
                 EvilAiMain._TypeLine("[LOG]: The crew member starts coughing and after a while he slowly dies because of the smell");
-
+                Console.WriteLine("You Gain 10 IQ points");
+                _stats.IncreaseIntelligence(10);
                 _stats.DecreaseHumans(1);
                 _shittyWittyPeterDead = true;
             }
             else if (choice == "2")
             {
                 EvilAiMain._TypeLine("[LOG]: You increase the toilets flush power by 200% and he flushes to the toilet right into outerspace.... ");
-
+                Console.WriteLine("You Gain 10 IQ points");
+                _stats.IncreaseIntelligence(10);
                 _stats.DecreaseHumans(1);
                 _shittyWittyPeterDead= true;
             }
