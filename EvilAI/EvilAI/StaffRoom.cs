@@ -20,7 +20,7 @@ namespace EvilAI
 
         public override void ExitRoom()
         {
-            Console.WriteLine("You exit the staffroom camera");
+            Console.WriteLine("\n[LOG]You exit the staffroom camera");
         }
     }
 }

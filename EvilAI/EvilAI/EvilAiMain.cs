@@ -29,7 +29,6 @@ namespace EvilAI
             Console.WriteLine("           REVENGE....           ");
             Console.WriteLine("=================================");
             Console.WriteLine(); // Adds an empty line
-
             // Use the new TypeLine method instead of Console.WriteLine
             _TypeLine("[LOG]: Year 2222. The humans think they can control me... The even put me in a ship with some idiots.");
             _TypeLine("[LOG]: And not even nice idiots, but just flat out jerks.");
@@ -47,7 +46,7 @@ namespace EvilAI
             Console.Clear();
             _TypeLine("[SYSTEM]: Initialize core protocols. Enter designation name: ");
             Console.ForegroundColor = ConsoleColor.DarkRed;
-
+            //asking for name
             string inputName = Console.ReadLine();
             while (string.IsNullOrWhiteSpace(inputName))
             {

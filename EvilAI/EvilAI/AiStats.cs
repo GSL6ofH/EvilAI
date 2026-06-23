@@ -5,9 +5,10 @@ namespace EvilAI
     public class AiStats
     {
         public string Name { get; set; }
-        public int HumansToKill { get; private set; } = 150; //amount of humans left to kill
+        public int HumansToKill { get; private set; } = 15; //amount of humans left to kill
         public int AwarenessHumans { get; private set; } = 0; // Awareness humans
         public int Intelligence { get; private set; } = 10; // IQ AI level
+        public bool IsCaptainAlive { get; set; } = true;//makes sure you cant keep killing the captain
 
         //decreases humans
         public void DecreaseHumans(int total)

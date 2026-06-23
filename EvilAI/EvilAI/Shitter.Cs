@@ -17,10 +17,9 @@ namespace EvilAI
             EvilAiMain._TypeLine("\n[LOG]: You look around in the toilet if you could smell it would smell nasty");
             RoomVisual();
         }
-
         public override void ExitRoom()
         {
-            Console.WriteLine("you exit the Toilet camera");
+            Console.WriteLine("\n[LOG]you exit the Toilet camera");
         }
     }
 }
